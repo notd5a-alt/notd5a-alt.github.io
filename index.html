@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <title>Ahmad's Portfolio Site</title>
+        <!-- CSS -->
+        <link href="style.css" rel="stylesheet">
+        
+        <!-- JQUERY TERMINAL -->
+        <script src="https://cdn.jsdelivr.net/npm/jquery"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.terminal/2.43.1/js/jquery.terminal.min.js"></script>
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/jquery.terminal/2.43.1/css/jquery.terminal.min.css" rel="stylesheet"/>
+    </head>
+    <body>
+        <div class="container">
+
+            <!-- Header Section -->
+            <div class="header">
+                <div class="logo-area">
+                    <img class="logo" src="me.gif" alt="ahmadas.dev"></img>
+                    <h2 class="logo-text victor-mono-ri400 ">ahmadas.dev</h2>
+                </div>
+                <div class="nav-area">
+                    <a class="work-link victor-mono-r400" href="">/home</a>
+                    <a class="work-link victor-mono-r400 " id="email" href="">/contact</a>
+                    <a class="work-link victor-mono-r400 " href="https://www.github.com/notd5a-alt">/work</a>
+                </div>
+            </div>
+
+            <!-- Main Content Section - Terminal, Logos, Embeds etc. -->
+            <div class="main-content">
+
+                <!-- Welcome Text -->
+                <div class="terminal-wrapper">
+                    <div class="main-text">
+                        <h1 class="hello victor-mono-b700"></h1>
+                        <span class="subtitle victor-mono-ri400">Welcome to my Portfolio - Use the terminal below!</span>
+                    </div>
+
+                    <!-- JQuery Terminal -- https://terminal.jcubic.pl/ -->
+                    <terminal class="terminal"></terminal>
+
+                </div>
+
+                <!-- Side content like Languages, Site Links, Email, Embeds -->
+                <div class=side-content>
+
+                    <!-- Spotify Embed -->
+                    <iframe src="https://open.spotify.com/embed/album/1Z9oP4L7zoycQO3Q406qzw?utm_source=generator&theme=0" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                    
+                    <!-- Languages Card -->
+                    <div class="card">
+                        <div class="tools">
+                          <div class="circle">
+                            <span class="red box"></span>
+                          </div>
+                          <div class="circle">
+                            <span class="yellow box"></span>
+                          </div>
+                          <div class="circle">
+                            <span class="green box"></span>
+                          </div>
+                          <span class="card_title victor-mono-bi700">~/Languages</span>
+                        </div>
+                        <div class="card_content ibm-r">
+                            <span class="o">$ ls -a</span>
+                            <ul class="ibm-r" >
+                                <li><span class="g victor-mono-r400">.drwxr</span> C/C++</li>
+                                <li><span class="g victor-mono-r400">.drwxr</span> Java</li>
+                                <li><span class="y victor-mono-r400">.rw</span> Golang</li>
+                                <li><span class="y victor-mono-r400">.rw</span> HTML/CSS</li>
+                                <li><span class="r victor-mono-r400">.r</span> Rust</li>
+                                <li><span class="y victor-mono-r400">.rw</span> UNIX Shell</li>
+                            </ul>
+                        </div>
+                      </div>
+
+                      <!-- Logo's Section -->
+                    <div class="logo-section">
+                        <a href="https://www.github.com/notd5a-alt"><i class="fi fi-brands-github"></i></a>
+                        <a href="https://www.instagram.com/not.s15/"><i class="fi fi-brands-instagram"></i></a>
+                        <a href="mailto:ahmadabushawar21@gmail.com"><i class="fi fi-brands-google"></i></a>
+                    </div>
+                </div> 
+            </div>
+        </div>
+
+        <!-- Script -->
+        <script src="script.js"></script>
+    </body>
+</html>

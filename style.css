@@ -1,0 +1,464 @@
+@import url('https://fonts.googleapis.com/css2?family=Victor+Mono:ital,wght@0,100..700;1,100..700&display=swap');
+@import url("https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css");
+@import url("https://cdn-uicons.flaticon.com/2.6.0/uicons-solid-rounded/css/uicons-solid-rounded.css");
+@import url("https://cdn-uicons.flaticon.com/2.6.0/uicons-solid-straight/css/uicons-solid-straight.css");
+
+/* Fonts */
+
+@font-face {
+    font-family: "Victor Mono", monospace;
+    src: url('https://fonts.googleapis.com/css2?family=Victor+Mono:ital,wght@0,100..700;1,100..700&display=swap');
+}
+
+.victor-mono-r400 {
+    font-family: "Victor Mono", monospace;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.victor-mono-ri400 {
+    font-family: "Victor Mono", monospace;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: italic;
+}
+
+.victor-mono-b700 {
+    font-family: "Victor Mono", monospace;
+    font-optical-sizing: auto;
+    font-weight: 700;
+    font-style: normal;
+}
+
+.victor-mono-bi700 {
+    font-family: "Victor Mono", monospace;
+    font-optical-sizing: auto;
+    font-weight: 700;
+    font-style: italic;
+}
+
+/* Needed for JQuery Terminal Font Adjustment */
+
+:root {
+    --font: "Victor Mono", monospace;
+}
+
+/* Setting height to 100% for responsiveness */
+html,
+body {
+  height: 100%;
+}
+
+/* Generates a wireframe background pattern */
+body {
+  --color: #e1e1e1;
+  background-color: #f3f3f3;
+  background-image: linear-gradient(
+      0deg,
+      transparent 24%,
+      var(--color) 25%,
+      var(--color) 26%,
+      transparent 27%,
+      transparent 74%,
+      var(--color) 75%,
+      var(--color) 76%,
+      transparent 77%,
+      transparent
+    ),
+    linear-gradient(
+      90deg,
+      transparent 24%,
+      var(--color) 25%,
+      var(--color) 26%,
+      transparent 27%,
+      transparent 74%,
+      var(--color) 75%,
+      var(--color) 76%,
+      transparent 77%,
+      transparent
+    );
+  background-size: 55px 55px;
+}
+
+/* Container that holds all of the content on the site */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  margin: 1rem;
+  height: 95%;
+  justify-content: space-between;
+}
+
+/* Header Modification */
+
+.header {
+  display: contents;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo-area {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+}
+
+.logo-text {
+  font-size: 20px;
+}
+
+.logo {
+  height: 150px;
+}
+
+.nav-area {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 50px;
+  gap: 1rem;
+  row-gap: 0.5rem;
+  overflow: wrap;
+  flex-wrap: wrap;
+}
+
+.work-link {
+  font-size: 20px;
+}
+
+/* Main Content adjustment so that it works well enough on mobile */ 
+
+.main-content {
+  display: contents;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 50px;
+  margin: 1rem;
+  padding: 1rem;
+}
+
+.main-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding-bottom: 20px;
+}
+
+.hello {
+  height: max-content;
+  text-transform: capitalize;
+  font-size: 40px;
+}
+
+.subtitle {
+  font-size: 25px;
+  text-transform: capitalize;
+}
+
+/* JQuery Terminal Specific CSS Adjustment */ 
+
+.terminal-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+terminal {
+  width: 100%;
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 25px;
+}
+
+.terminal {
+  resize: both;
+  overflow: hidden;
+  --background: #011522;
+  --animation: terminal-underline;
+  --color: #ee6c4d;
+  --animation: terminal-glow;
+  --glow: 1;
+  --rows: 10;
+}
+
+/* Wrapper that holds all of the side content together */
+
+.side-content {
+  padding-top: 50px;
+  padding-bottom: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* For the terminal like card used for languages */
+
+.card {
+  width: 100%;
+  height: fit-content;
+  margin: 50px auto;
+  background-color: #011522;
+  border-radius: 8px;
+  z-index: 1;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  padding: 9px;
+}
+
+.circle {
+  padding: 0 4px;
+}
+
+.box {
+  display: inline-block;
+  align-items: center;
+  width: 10px;
+  height: 10px;
+  padding: 1px;
+  border-radius: 50%;
+}
+
+.red {
+  background-color: #ff605c;
+}
+
+.yellow {
+  background-color: #ffbd44;
+}
+
+.green {
+  background-color: #00ca4e;
+}
+
+.g {
+  color: #00ca4e;
+}
+
+.y {
+    color: #ffbd44;
+}
+
+.r {
+    color: #ff605c;
+}
+
+.o {
+  color: #ee6c4d;
+}
+
+.card_content {
+  font-size: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: white;
+  padding: 1rem;
+}
+
+.card_title {
+  color: white;
+  font-size: 0.8rem;
+  padding-left: 2rem;
+}
+
+/* Logos section and customization */
+
+.logo-section {
+  background-color: #ee6c4d;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+  gap: 20px;
+  padding: 25px;
+  border-radius: 25px;
+}
+
+a {
+  text-decoration: none;
+}
+
+a:visited {
+  text-decoration: none;
+  color: #ee6c4d;
+}
+
+a:hover {
+  color: #3d5a80;
+  animation: bounce 0.4s linear;
+}
+
+i {
+  font-size: 50px;
+  color: white;
+}
+
+/* Animation for logos and links to make the text bounce */
+
+@keyframes bounce {
+  40% {
+    transform: scale(1.4);
+  }
+
+  60% {
+    transform: scale(0.8);
+  }
+
+  80% {
+    transform: scale(1.2);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Needed for spotify embed */
+
+iframe {
+  height: 152px;
+  width: 100%;
+  border-radius: 12px;
+  background-color: #011522;
+}
+
+/* Adjustments for responsiveness at bigger screens */ 
+
+@media screen and (min-width: 1200px) {
+  iframe {
+    height: 400px;
+    width: 100%;
+    border-radius: 12px;
+    background-color: #011522;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .card {
+    width: 450px;
+    height: 254px;
+    margin: 10px auto;
+    background-color: #011522;
+    border-radius: 8px;
+    z-index: 1;
+  }
+
+  .tools {
+    display: flex;
+    align-items: center;
+    padding: 9px;
+  }
+
+  .circle {
+    padding: 0 4px;
+  }
+
+  .box {
+    display: inline-block;
+    align-items: center;
+    width: 10px;
+    height: 10px;
+    padding: 1px;
+    border-radius: 50%;
+  }
+
+  .card_content {
+    font-size: 1rem;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: white;
+    padding: 1rem;
+  }
+
+  .card_title {
+    color: white;
+    font-size: 1rem;
+    padding-left: 2rem;
+  }
+
+  li span {
+    color: white;
+    padding-right: 5px;
+  }
+
+  .logo-section {
+    background-color: #ee6c4d;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    gap: 50px;
+    padding: 50px;
+    border-radius: 25px;
+  }
+
+  i {
+    font-size: 50px;
+    color: white;
+  }
+
+  .side-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2rem;
+    padding-top: 0px;
+    padding-bottom: 0px;
+  }
+
+  .main-content {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 5rem;
+    margin: 1rem;
+    padding: 1rem;
+  }
+
+  .terminal-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 60%;
+  }
+
+  .terminal {
+    --size: 1.5;
+    --rows: 25;
+  }
+
+  .main-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding-bottom: 20px;
+  }
+
+  .hello {
+    height: 50px;
+    text-transform: capitalize;
+    font-size: 50px;
+  }
+
+  .subtitle {
+    font-size: 25px;
+    text-transform: capitalize;
+  }
+}
