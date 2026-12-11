@@ -1,92 +1,394 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-        <title>Ahmad's Portfolio Site</title>
-        <!-- CSS -->
-        <link href="style.css" rel="stylesheet">
-        
-        <!-- JQUERY TERMINAL -->
-        <script src="https://cdn.jsdelivr.net/npm/jquery"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.terminal/2.43.1/js/jquery.terminal.min.js"></script>
-        <link href="https://cdnjs.cloudflare.com/ajax/libs/jquery.terminal/2.43.1/css/jquery.terminal.min.css" rel="stylesheet"/>
-    </head>
-    <body>
-        <div class="container">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ahmadas.dev — Ahmad Abu Shawer</title>
+  <meta name="description" content="Ahmad Abu Shawer — software engineer working on applied machine learning and AI security. B.Sc. Computer Science, American University of Sharjah (2026)." />
+  <meta name="theme-color" content="#090b0e" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ahmad Abu Shawer — software engineer, applied ML &amp; AI security" />
+  <meta property="og:description" content="B.Sc. Computer Science, American University of Sharjah. LLM fine-tuning, smishing detection and Arabic–English NLP." />
+  <meta property="og:url" content="https://notd5a-alt.github.io/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="canonical" href="https://notd5a-alt.github.io/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23090b0e'/%3E%3Ctext x='5' y='23' font-family='monospace' font-size='18' fill='%238fd0ff'%3E$_%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="transition.js"></script>
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+  </script>
+  <noscript>
+    <style>
+      #boot, .cursor { display: none !important; }
+      body.is-booting { overflow: auto; }
+    </style>
+  </noscript>
+</head>
+<body class="is-booting">
 
-            <!-- Header Section -->
-            <div class="header">
-                <div class="logo-area">
-                    <img class="logo" src="me.gif" alt="ahmadas.dev"></img>
-                    <h2 class="logo-text victor-mono-ri400 ">ahmadas.dev</h2>
-                </div>
-                <div class="nav-area">
-                    <a class="work-link victor-mono-r400" href="">/home</a>
-                    <a class="work-link victor-mono-r400 " id="email" href="">/contact</a>
-                    <a class="work-link victor-mono-r400 " href="https://www.github.com/notd5a-alt">/work</a>
-                </div>
-            </div>
+  <!-- ===== BOOT SCREEN ===== -->
+  <div id="boot" role="dialog" aria-modal="true" aria-label="ahmadas.dev — boot screen">
+    <div class="boot-corner boot-tl">
+      <span class="lbl">time on reality</span>
+      <span class="dim" id="boot-date">----.--.--</span>
+    </div>
+    <div class="boot-corner boot-tr">
+      <span class="lbl" id="boot-time">--:--:--.---</span>
+      <span class="dim" id="boot-tz">utc+00:00</span>
+    </div>
 
-            <!-- Main Content Section - Terminal, Logos, Embeds etc. -->
-            <div class="main-content">
+    <div class="boot-center">
+      <div class="boot-logo" data-scramble>ahmadas.dev</div>
+      <button id="enter-btn" class="enter-btn" disabled>
+        <span>enter</span><span class="arr">→</span>
+      </button>
+      <div class="boot-hint">headphones recommended</div>
+    </div>
 
-                <!-- Welcome Text -->
-                <div class="terminal-wrapper">
-                    <div class="main-text">
-                        <h1 class="hello victor-mono-b700"></h1>
-                        <span class="subtitle victor-mono-ri400">Welcome to my Portfolio - Use the terminal below!</span>
-                    </div>
+    <div class="boot-log" id="boot-log">
+      <div class="cmd">ahmad@ahmadas:~$ ./boot --portfolio</div>
+    </div>
+  </div>
 
-                    <!-- JQuery Terminal -- https://terminal.jcubic.pl/ -->
-                    <terminal class="terminal"></terminal>
+  <!-- ===== WEBGL ===== -->
+  <canvas id="gl"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
 
-                </div>
+  <!-- ===== CHROME (fixed UI) ===== -->
+  <nav class="topnav">
+    <a href="#home" data-hover>main</a>
+    <a href="#about" data-hover>about</a>
+    <a href="#projects" data-hover>work</a>
+    <a href="#work" data-hover>garage</a>
+  </nav>
 
-                <!-- Side content like Languages, Site Links, Email, Embeds -->
-                <div class=side-content>
+  <aside class="siderail" aria-hidden="true">
+    <span>32.4610°N / 35.2950°E — jenin → 25.2048°N / 55.2708°E — dubai</span>
+  </aside>
 
-                    <!-- Spotify Embed -->
-                    <iframe src="https://open.spotify.com/embed/album/1Z9oP4L7zoycQO3Q406qzw?utm_source=generator&theme=0" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-                    
-                    <!-- Languages Card -->
-                    <div class="card">
-                        <div class="tools">
-                          <div class="circle">
-                            <span class="red box"></span>
-                          </div>
-                          <div class="circle">
-                            <span class="yellow box"></span>
-                          </div>
-                          <div class="circle">
-                            <span class="green box"></span>
-                          </div>
-                          <span class="card_title victor-mono-bi700">~/Languages</span>
-                        </div>
-                        <div class="card_content ibm-r">
-                            <span class="o">$ ls -a</span>
-                            <ul class="ibm-r" >
-                                <li><span class="g victor-mono-r400">.drwxr</span> C/C++</li>
-                                <li><span class="g victor-mono-r400">.drwxr</span> Java</li>
-                                <li><span class="y victor-mono-r400">.rw</span> Golang</li>
-                                <li><span class="y victor-mono-r400">.rw</span> HTML/CSS</li>
-                                <li><span class="r victor-mono-r400">.r</span> Rust</li>
-                                <li><span class="y victor-mono-r400">.rw</span> UNIX Shell</li>
-                            </ul>
-                        </div>
-                      </div>
+  <div class="scroll-ind" aria-hidden="true">
+    <span class="scroll-line"><i></i></span>
+    <span class="scroll-pct" id="scroll-pct">000</span>
+  </div>
 
-                      <!-- Logo's Section -->
-                    <div class="logo-section">
-                        <a href="https://www.github.com/notd5a-alt"><i class="fi fi-brands-github"></i></a>
-                        <a href="https://www.instagram.com/not.s15/"><i class="fi fi-brands-instagram"></i></a>
-                        <a href="mailto:ahmadabushawar21@gmail.com"><i class="fi fi-brands-google"></i></a>
-                    </div>
-                </div> 
-            </div>
+  <footer class="botnav">
+    <a href="https://github.com/notd5a-alt" target="_blank" rel="noopener" data-hover>github</a>
+    <a href="https://huggingface.co/notd5a" target="_blank" rel="noopener" data-hover>huggingface</a>
+    <a href="https://www.instagram.com/not.s15/" target="_blank" rel="noopener" data-hover>instagram</a>
+    <button id="sound-btn" class="sound-btn" type="button" aria-label="Sound" aria-pressed="false">
+      <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="sound-lbl">sound off</span>
+    </button>
+  </footer>
+
+  <div class="cursor" aria-hidden="true"><div class="cursor-dot"></div><div class="cursor-ring"></div></div>
+
+  <!-- ===== CONTENT ===== -->
+  <main id="main">
+
+    <!-- HERO -->
+    <section id="home" class="sec sec-hero">
+      <div class="kicker">
+        <div data-scramble>ahmadas.dev</div>
+        <div class="dim" data-scramble>software engineer — focused on applied ml &amp; cybersecurity</div>
+      </div>
+
+      <h1 class="mega" data-warp>
+        <span class="ln r1">hello; i'm</span>
+        <span class="ln r2">ahmad abu</span>
+        <span class="ln r3">shawer;</span>
+      </h1>
+
+      <!-- floating annotations around the cloud (decorative) -->
+      <div class="hero-notes" aria-hidden="true">
+        <div class="note n1" data-note>applied ml engineer
+between models, data
+and security</div>
+        <div class="note n2" data-note>red-team the model,
+then defend it</div>
+        <div class="note n3" data-note>b.sc. cs, aus '26. from
+the first dataset to
+the deployed model</div>
+        <div class="note n4" data-note>descam
+smishing detector
+f1 0.967</div>
+        <div class="glitch-stack"><span>transform\>_</span><span>adversar;>/</span><span>&amp;</span></div>
+      </div>
+      <div id="breathe-hint" class="breathe-hint" aria-hidden="true"><i></i><span>hold to breathe in, release</span></div>
+
+      <p class="sr-only">Software engineer focused on applied machine learning and cybersecurity. B.Sc. Computer Science from AUS, based in Dubai.</p>
+      <div class="typer" aria-hidden="true">
+        <span class="prompt">user in ~/ $</span>
+        <span id="typer-text"></span><span class="caret">_</span>
+      </div>
+
+      <div class="chips-group">
+        <div class="chips-lbl">currently</div>
+        <div class="chips">
+          <span class="chip">b.sc. cs, aus '26</span>
+          <span class="chip">dubai, uae</span>
+          <span class="chip">from jenin, palestine</span>
+          <span class="chip">24 y/o</span>
+          <span class="chip">english / arabic</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="sec sec-about">
+      <div class="sec-index"><span>01</span> — about_me.txt</div>
+      <h2 class="mega mega-sm" data-warp>
+        <span class="ln">ai meets</span>
+        <span class="ln r2">cybersecurity.</span>
+      </h2>
+
+      <div class="cols">
+        <div class="reveal">
+          <p class="lead">
+            I'm a 24-year-old software engineer and recent computer science graduate of the
+            American University of Sharjah, specializing in applied machine learning and AI security.
+            I built an LLM-based system that generates <em>and</em> detects smishing
+            attacks, and led the technical development of a fine-tuned
+            Arabic–English legal translation LLM (under peer review).
+          </p>
+          <p class="lead lead-2">
+            My focus is applied machine learning and cybersecurity. Outside of
+            that: cars, racing, gaming and art.
+          </p>
         </div>
 
-        <!-- Script -->
-        <script src="script.js"></script>
-    </body>
+        <div class="stack reveal">
+          <div class="chips-lbl">machine learning &amp; nlp</div>
+          <div class="chips">
+            <span class="chip">llm fine-tuning (lora)</span>
+            <span class="chip">ai agents</span>
+            <span class="chip">rag</span>
+            <span class="chip">transformers (deberta, llama)</span>
+            <span class="chip">deep learning</span>
+            <span class="chip">nlp</span>
+            <span class="chip">data curation &amp; preprocessing</span>
+            <span class="chip">model evaluation</span>
+          </div>
+
+          <div class="chips-lbl">security</div>
+          <div class="chips">
+            <span class="chip">smishing / phishing detection &amp; generation</span>
+            <span class="chip">adversarial feature engineering</span>
+            <span class="chip">osint</span>
+          </div>
+
+          <div class="chips-lbl">languages</div>
+          <div class="chips">
+            <span class="chip">python</span>
+            <span class="chip">c / c++</span>
+            <span class="chip">java</span>
+            <span class="chip">c#</span>
+            <span class="chip">go</span>
+            <span class="chip">bash</span>
+            <span class="chip">html / css</span>
+          </div>
+
+          <div class="chips-lbl">frameworks &amp; tools</div>
+          <div class="chips">
+            <span class="chip">redis</span>
+            <span class="chip">crawl4ai</span>
+            <span class="chip">n8n</span>
+            <span class="chip">salesforce api</span>
+            <span class="chip">github actions (ci/cd)</span>
+            <span class="chip">git</span>
+            <span class="chip">linux</span>
+          </div>
+
+          <div class="chips-lbl">engineering</div>
+          <div class="chips">
+            <span class="chip">system design &amp; architecture</span>
+            <span class="chip">web app development</span>
+            <span class="chip">system automation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE + EDUCATION -->
+    <section id="experience" class="sec sec-exp">
+      <div class="sec-index"><span>02</span> — experience.log</div>
+      <h2 class="mega mega-sm" data-warp>
+        <span class="ln">my work</span>
+        <span class="ln r2">experience</span>
+      </h2>
+
+      <div class="timeline">
+        <article class="entry reveal">
+          <div class="entry-meta"><span class="yr">2025</span><span>enea, dubai</span><span class="dim">presales &amp; sales · 8-week internship</span></div>
+          <div class="entry-body">
+            <h3>software engineering intern</h3>
+            <ul>
+              <li>Architected and implemented a RAG pipeline to auto-draft RFP responses — an LLM over a Redis vector store generating compliance statements with supporting reasoning, served through a chat interface.</li>
+              <li>Built an AI news-summarization service in Python that scraped regional and industry sources and public news APIs, delivering a curated daily brief to staff by email.</li>
+              <li>Prototyped a sales-forecasting app on the Salesforce API using web scraping (Crawl4ai), statistical modeling, and n8n AI-agent workflows.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="entry reveal">
+          <div class="entry-meta"><span class="yr">2022</span><span>zayed university</span><span class="dim">dr. amin kuhail</span></div>
+          <div class="entry-body">
+            <h3>research assistant</h3>
+            <ul>
+              <li>Conducted literature research and contributed to the literature review for “A review on polyadic chatbots: trends, challenges, and future research directions”.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="sec-index sub-index">education.txt</h3>
+      <div class="edu reveal">
+        <div class="edu-row"><span class="yr">2022 — 2026</span><b>american university of sharjah</b><span class="dim">b.sc. computer science</span></div>
+        <div class="edu-row"><span class="yr">2020 — 2021</span><b>university of leeds</b><span class="dim">m.eng. computer science (integrated), transferred</span></div>
+        <div class="edu-row"><span class="yr">2020</span><b>emirates international school jumeirah</b><span class="dim">ib diploma — final grade 37/45</span></div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="sec sec-projects">
+      <div class="sec-index"><span>03</span> — projects/ &amp; research/</div>
+      <h2 class="mega mega-sm" data-warp>
+        <span class="ln">selected</span>
+        <span class="ln r2">work</span>
+      </h2>
+
+      <div class="feat-list">
+        <article class="feat feat-has-link reveal">
+          <div class="feat-top"><span class="tag">senior design project</span><span>2026</span></div>
+          <h3 class="feat-title">smishing generation<br>&amp; detection</h3>
+          <div class="feat-role">american university of sharjah · team lead &amp; system architect</div>
+          <ul>
+            <li>Led a three-person capstone team (advisor: Dr. Michel Pasquier) and architected the end-to-end system, integrating the generation and detection subsystems.</li>
+            <li>Built <b>DeScam</b>, an autonomous OSINT pipeline that profiles a target and drives multiple open-source LLMs to generate personalized spear-smishing messages.</li>
+            <li>Engineered the Python backend: a Crawl4ai scraping service, a Redis vector store for embeddings, and the LLM generation pipeline.</li>
+            <li>Co-developed the detection ensemble — fine-tuned DeBERTa-v3, a character-level CNN and 23 engineered adversarial features routed by a length-based selector.</li>
+          </ul>
+          <div class="feat-stats"><span><b>0.967</b> f1</span><span><b>0.997</b> auc-roc</span><span><b>40,251</b> held-out msgs</span></div>
+          <a class="feat-link" href="smishing.html">read the paper <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="feat reveal">
+          <div class="feat-top"><span class="tag">research paper · under peer review</span><span>2026</span></div>
+          <h3 class="feat-title">qanooni: arabic–english<br>legal translation llm</h3>
+          <div class="feat-role">technical lead</div>
+          <ul>
+            <li>Led the technical development: fine-tuned Llama-3.3-70B with LoRA for Arabic–English legal-domain translation.</li>
+            <li>Curated and sentence-aligned a 12,594-pair legal corpus and ran the evaluation against the zero-shot baseline (BLEU gain statistically significant).</li>
+          </ul>
+          <div class="feat-stats"><span><b>+5%</b> bleu</span><span><b>+3%</b> rouge-2</span><span><b>−2%</b> ter (lower is better)</span><span><b>12,594</b> pairs</span></div>
+        </article>
+
+        <article class="feat reveal">
+          <div class="feat-top"><span class="tag">custom system upgrade · in progress</span><span>2026</span></div>
+          <h3 class="feat-title">turiim offer<br>platform</h3>
+          <div class="feat-role">construction / jumpform</div>
+          <ul>
+            <li>Architected a web platform to replace a three-file manual offer workflow (macro-heavy Excel cost model, Word letter, 20-sheet tender log).</li>
+            <li>Audited the pricing logic, found 29 formula defects, and designed a phased roadmap: unified offer database, versioned pricing engine, automated Word/PDF generation, approval workflow and a live pipeline dashboard.</li>
+          </ul>
+          <div class="feat-stats"><span><b>29</b> formula defects found</span><span><b>3 files → 1</b> platform (planned)</span></div>
+        </article>
+
+        <article class="feat feat-wide reveal" id="earth">
+          <div class="feat-body">
+            <div class="feat-top"><span class="tag">computer graphics · blender / cycles</span><span>2026</span></div>
+            <h3 class="feat-title">earth in 40k:<br>photoreal planet render</h3>
+            <div class="feat-role">american university of sharjah · cmp430 · group project</div>
+            <ul>
+              <li>Modelled and textured the Earth in Blender 5 (Cycles): adaptive subdivision, albedo plus altitude maps for bump and displacement, an occluding "SuperMoon" that casts a solar-eclipse shadow across Japan, and low-altitude drone shots along the eclipse path.</li>
+              <li>Went beyond the brief with 40K–50K textures: 40K colour and displacement maps, roughness derived from the colour map so land is matte and oceans stay glossy, sun-driven city night lights, a cloud shell with transparency and subsurface scattering, a volume-scatter atmosphere and a 16K NASA starmap.</li>
+              <li>Rendered on a 4× RTX 3090 workstation, about 15 minutes per frame.</li>
+            </ul>
+            <div class="feat-stats"><span><b>40k</b> textures</span><span><b>4× 3090</b> render node</span><span><b>~15 min</b> / frame</span><span><b>1920×1080</b> renders</span></div>
+          </div>
+          <div class="feat-shots">
+            <figure class="shot">
+              <img src="images/earth-40k-globe.webp" alt="Rendered Earth from space at the day–night line, city lights glowing across East Asia" loading="lazy" />
+              <figcaption><span>.render</span> earth_globe</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="images/earth-40k-drone.webp" alt="Low-orbit view over Japan with volumetric clouds and the curved horizon against stars" loading="lazy" />
+              <figcaption><span>.render</span> japan_drone</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="images/earth-40k-japan.webp" alt="Close-up of Japan and Korea at dusk with city lights and a cloud band to the east" loading="lazy" />
+              <figcaption><span>.render</span> japan_close</figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="sec-index sub-index">ls ~/side-projects</h3>
+      <div class="side-list">
+        <div class="side reveal"><span class="yr">2026</span><b>synced</b><span class="dim">Zero-trust peer-to-peer voice, video, chat and file-sharing desktop app over WebRTC (TypeScript, React, FastAPI, Tauri), built by directing an AI coding agent and shipped with cross-platform CI (GitHub Actions) over ~80 commits.</span></div>
+        <div class="side reveal"><span class="yr">2025</span><b>aiptoolkit</b><span class="dim">AI phishing proof of concept: an agent that holds a phishing conversation across WhatsApp, SMS and email to test whether a target can be convinced to click a malicious link.</span></div>
+        <div class="side reveal"><span class="yr">2024</span><b>dota2rtd</b><span class="dim">Real-time Dota 2 match-data CLI, written in C# with the DOTA2GSI library.</span></div>
+        <div class="side reveal"><span class="yr">2021</span><b>stars-bot</b><span class="dim">Python Discord bot on NASA's public API: curated space imagery, live Earth and Mars photos, and near-Earth-object tracking.</span></div>
+        <div class="side reveal"><span class="yr">2020</span><b>project crypt</b><span class="dim">Cryptocurrency web app in Java + Vaadin for following coins, with live prices and historical charts.</span></div>
+      </div>
+    </section>
+
+    <!-- GARAGE -->
+    <section id="work" class="sec sec-work">
+      <div class="sec-index"><span>04</span> — ls ~/garage</div>
+      <h2 class="mega mega-sm" data-warp>
+        <span class="ln">code, cars</span>
+        <span class="ln r2">&amp; art</span>
+      </h2>
+
+      <div class="work-grid">
+        <a class="repo-card" href="https://github.com/notd5a-alt" target="_blank" rel="noopener" data-hover>
+          <span class="rc-top"><span>.rw</span><span>repos</span></span>
+          <span class="rc-title">github.com/<br>notd5a-alt</span>
+          <span class="rc-sub">projects, experiments &amp; source →</span>
+        </a>
+        <a class="repo-card" href="https://huggingface.co/notd5a" target="_blank" rel="noopener" data-hover>
+          <span class="rc-top"><span>.rw</span><span>models</span></span>
+          <span class="rc-title">huggingface<br>.co/notd5a</span>
+          <span class="rc-sub">models &amp; datasets →</span>
+        </a>
+
+        <figure class="shot">
+          <img src="images/car-s15-1.webp" alt="Nissan S15, view 1" loading="lazy" />
+          <figcaption><span>.iw</span> car_s15_1.webp</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="images/car-s15-2.webp" alt="Nissan S15, view 2" loading="lazy" />
+          <figcaption><span>.iw</span> car_s15_2.webp</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="images/art-blossom.webp" alt="Artwork: a cherry-blossom branch with white flowers and pink buds against a pale blue sky with wind streaks" loading="lazy" />
+          <figcaption><span>.iw</span> art_blossom.webp</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="images/car-m2-1.webp" alt="Black BMW M2 in a parking garage, seen from above under teal light with its headlights on" loading="lazy" />
+          <figcaption><span>.iw</span> car_m2_1.webp</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="images/car-m2-2.webp" alt="Black BMW M2 in a dim parking garage, front three-quarter view with headlights on" loading="lazy" />
+          <figcaption><span>.iw</span> car_m2_2.webp</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <!-- image viewer -->
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true">
+    <img alt="" />
+    <button class="viewer-x" type="button">[ esc ] close</button>
+  </div>
+
+  <script type="module" src="main.js"></script>
+  <!-- experimental audio extras: delete this line + audio-extras.js to remove -->
+  <script type="module" src="audio-extras.js"></script>
+</body>
 </html>
