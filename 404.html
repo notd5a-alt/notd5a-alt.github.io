@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>404 — ahmadas.dev</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#090b0e" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23090b0e'/%3E%3Ctext x='5' y='23' font-family='monospace' font-size='18' fill='%238fd0ff'%3E$_%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- self-contained: GitHub Pages serves this file for any missing path, at any depth -->
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body { display: grid; place-items: center; background: #090b0e; color: #e8eef4;
+      font: 400 12px/1.6 "JetBrains Mono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: .1em;
+      background-image: radial-gradient(900px 500px at 50% 40%, rgba(120,190,255,.10), transparent 60%); }
+    main { text-align: center; padding: 24px; }
+    h1 { margin: 0 0 18px; font: 640 clamp(64px, 16vw, 220px)/.9 "Archivo", system-ui, sans-serif; font-stretch: 125%;
+      letter-spacing: -.04em; color: #f1f5f9; text-shadow: 0 0 18px rgba(255,255,255,.3), 0 0 60px rgba(120,190,255,.2); }
+    p { margin: 0 0 28px; color: #8b95a1; }
+    p span { color: #8fd0ff; }
+    a { display: inline-flex; gap: 40px; padding: 11px 16px; color: #e8eef4; text-decoration: none;
+      border-left: 2px solid #e8eef4; background: rgba(20,24,30,.8); transition: color .3s, border-color .3s; }
+    a:hover, a:focus-visible { color: #8fd0ff; border-color: #8fd0ff; outline: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>404</h1>
+    <p><span>[ err ]</span> signal lost — this page doesn't exist</p>
+    <a href="/" id="home">back to ahmadas.dev <span aria-hidden="true">→</span></a>
+  </main>
+  <script>
+    // on a project site (user.github.io/repo/...) the home page lives under /repo/, not /
+    (function () {
+      var h = location.hostname, seg = location.pathname.split("/")[1];
+      var userSite = h.split(".")[0] + ".github.io";
+      if (/\.github\.io$/i.test(h) && seg && seg.toLowerCase() !== userSite.toLowerCase())
+        fetch("/" + seg + "/index.html", { method: "HEAD" }).then(function (r) {
+          if (r.ok) document.getElementById("home").href = "/" + seg + "/";
+        }).catch(function () {});
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# local tooling and editor files (not part of the site)
+.claude/
+.vscode/
+.idea/
+
+# OS clutter
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# local scratch / backups
+*.bak
+*.tmp
