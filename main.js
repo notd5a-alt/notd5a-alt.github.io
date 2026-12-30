@@ -1,4 +1,13 @@
 import { Sound } from "./sound.js";
+
+/* ---------- age: worked out from birth month and year so it never goes stale ---------- */
+const BORN = { y: 2002, m: 1 };
+{
+  const now = new Date();
+  // goes up once the birth month is over, so it never reads a year too high
+  const age = now.getFullYear() - BORN.y - (now.getMonth() + 1 > BORN.m ? 0 : 1);
+  document.querySelectorAll("[data-age]").forEach((el) => (el.textContent = age));
+}
 document.documentElement.classList.add("js");
 
 // three.js is loaded lazily so a CDN failure never blocks the rest of the site
@@ -73,7 +82,7 @@ function scrambleText(el, duration = 900) {
 /* ================= boot sequence ================= */
 const bootLines = [
   "loading llms",
-  "arming ai security",
+  "arming cybersecurity",
   "rag pipeline online",
   "smishing detector f1 0.967",
   "i like cars",
