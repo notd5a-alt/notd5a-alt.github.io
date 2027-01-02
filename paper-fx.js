@@ -16,22 +16,17 @@ const emit = (name, detail) => dispatchEvent(new CustomEvent("site:" + name, { d
 const threeReady = import("three").catch(() => null);
 
 /* ---------- sound: browsers need a click or key first ---------- */
-let soundPref = true;
-try { soundPref = sessionStorage.getItem("sound") !== "0"; } catch {}
 emit("section", "projects"); // the chord the pad plays on this page
-// sound shows as ON from the start (unless it was switched off earlier this visit);
+// background sound is off unless it was turned on earlier this visit; cursor sounds always play.
 // the audio itself begins on the first click or key press, which browsers require
-if (soundPref) {
-  Sound.arm();
-  Sound.tryAutoStart().then((ok) => ok && emit("sound-start"));
-}
+Sound.arm();
+Sound.tryAutoStart().then((ok) => ok && emit("sound-start"));
 Sound.startOnGesture(() => emit("sound-start"));
 // the sound button counts as that first click
 $("#sound-btn")?.addEventListener("click", () => {
-  soundPref = Sound.on;
   if (Sound.on) emit("sound-start");
 });
-addEventListener("pt:leaving", () => { if (Sound.on) { Sound.exhale(0.35); Sound.fadeOut(); } });
+addEventListener("pt:leaving", () => { Sound.exhale(0.35); Sound.fadeOut(); });
 
 /* ---------- cursor ---------- */
 const mouse = { x: innerWidth / 2, y: innerHeight / 2, nx: 0, ny: 0, active: false };

@@ -126,12 +126,10 @@ function enter(auto = false) {
   const h1 = $("#home h1");
   h1.setAttribute("tabindex", "-1");
   h1.focus({ preventScroll: true });
-  let soundPref = true;
-  try { soundPref = sessionStorage.getItem("sound") !== "0"; } catch {}
   // coming back from another page there is no click yet, so audio waits for the first gesture
-  if (!auto) Sound.set(true);
-  else if (soundPref) {
-    Sound.arm(); // shows "sound on" now; audio starts right away if the browser allows, else on the first gesture
+  if (!auto) Sound.set(Sound.pref());
+  else {
+    Sound.arm(); // shows the saved on/off state now; audio starts right away if the browser allows, else on the first gesture
     Sound.tryAutoStart().then((ok) => ok && emit("sound-start"));
     Sound.startOnGesture(() => emit("sound-start"));
   }
@@ -148,7 +146,7 @@ $("#enter-btn").addEventListener("click", () => enter());
 // turning sound on with the button also starts the pad (no-op if it is already playing)
 $("#sound-btn").addEventListener("click", () => Sound.on && emit("sound-start"));
 // the next page picks the sound back up, so fade this one out under the wipe
-addEventListener("pt:leaving", () => { if (Sound.on) { Sound.exhale(0.35); Sound.fadeOut(); } });
+addEventListener("pt:leaving", () => { Sound.exhale(0.35); Sound.fadeOut(); });
 addEventListener("keydown", (e) => {
   if (e.key === "Enter" && !$("#enter-btn").disabled && !isEntered()) enter();
 });

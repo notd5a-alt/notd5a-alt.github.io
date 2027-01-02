@@ -18,7 +18,7 @@ const running = () => S()?.on && S().ctx?.state === "running";
 let bus = null; // { ctx, out }
 function setup() {
   if (bus) return bus;
-  const { ctx, master } = S();
+  const { ctx, master, fx } = S();
 
   // 1. reverb: a generated 4.5 s impulse response, fed from the master bus
   const len = Math.floor(ctx.sampleRate * 4.5);
@@ -32,13 +32,15 @@ function setup() {
   const wet = ctx.createGain();
   wet.gain.value = 0.5;
   master.connect(conv);
+  if (S().hasCursor) fx.connect(conv); // otherwise fx already runs through the master
   conv.connect(wet).connect(ctx.destination);
 
-  // everything below plays through the master, so the sound toggle mutes it
+  // background extras play through the master, so the sound toggle mutes them;
+  // car revs are cursor sounds and use the always-on fx output
   const out = ctx.createGain();
   out.gain.value = 1;
   out.connect(master);
-  bus = { ctx, out };
+  bus = { ctx, out, fx };
   return bus;
 }
 
@@ -49,8 +51,8 @@ function noiseBuffer(ctx, seconds) {
   return b;
 }
 let noise = null;
-function noiseBurst(t, { len = 0.02, freq = 4000, q = 1, vol = 0.03, type = "bandpass" } = {}) {
-  const { ctx, out } = bus;
+function noiseBurst(t, { len = 0.02, freq = 4000, q = 1, vol = 0.03, type = "bandpass", out = bus.out } = {}) {
+  const { ctx } = bus;
   noise ??= noiseBuffer(ctx, 1);
   const src = ctx.createBufferSource();
   src.buffer = noise;
@@ -138,6 +140,7 @@ addEventListener("site:enter", (e) => {
   if (!ctx) return;
   ctx.resume().then(() => {
     setup();
+    if (!S().on) return; // background sound is off: only the cursor sounds play
     enterSound();
     setTimeout(startPad, 900);
   });
@@ -145,7 +148,7 @@ addEventListener("site:enter", (e) => {
 addEventListener("site:sound-start", () => {
   const ctx = S()?.ctx;
   if (!ctx) return;
-  ctx.resume().then(() => { setup(); startPad(); });
+  ctx.resume().then(() => { setup(); if (S().on) startPad(); });
 });
 
 /* ---------- 4. scramble ticks ---------- */
@@ -178,7 +181,7 @@ const curve = (() => {
 })();
 function rev(kind) {
   const e = ENGINES[kind];
-  const { ctx, out } = bus;
+  const { ctx, fx: out } = bus;
   const t = ctx.currentTime + 0.01;
   const hz = (rpm) => (rpm / 60) * (e.cyl / 2);
   const end = t + e.up + e.down;
@@ -217,7 +220,7 @@ function rev(kind) {
     wg.gain.exponentialRampToValueAtTime(0.012, t + e.up);
     wg.gain.exponentialRampToValueAtTime(0.0001, t + e.up + 0.08);
     w.connect(wg).connect(out); w.start(t); w.stop(t + e.up + 0.1);
-    noiseBurst(t + e.up + 0.02, { len: 0.35, freq: 3500, q: 0.6, vol: 0.06, type: "highpass" });
+    noiseBurst(t + e.up + 0.02, { len: 0.35, freq: 3500, q: 0.6, vol: 0.06, type: "highpass", out });
   }
 }
 const lastRev = new WeakMap();
@@ -226,7 +229,7 @@ document.querySelectorAll(".shot").forEach((fig) => {
   const kind = /cls63/.test(src) ? "cls63" : /car-m2/.test(src) ? "m2" : /car-s15/.test(src) ? "s15" : null;
   if (!kind) return; // the art piece stays quiet
   const go = () => {
-    if (!running()) return;
+    if (!S()?.hasCursor || S().ctx?.state !== "running") return;
     const now = performance.now();
     if (now - (lastRev.get(fig) || 0) < 1500) return; // no rev spam
     lastRev.set(fig, now);

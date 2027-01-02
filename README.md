@@ -16,7 +16,7 @@ Static site, no build step. Hosted on GitHub Pages straight from the repository 
 | --- | --- |
 | `style.css`, `main.js` | main page styles and effects (WebGL particles, scramble/warp text, hold-to-breathe) |
 | `paper.css`, `paper-fx.js` | paper page styles and the same effects |
-| `sound.js` | shared WebAudio engine (drone, cursor modulation, sound toggle) |
+| `sound.js` | shared WebAudio engine (background sound, off by default and set by the button; cursor sounds, always on with a mouse) |
 | `audio-extras.js` | optional extras: reverb, section chords, scramble ticks, engine revs. Remove the file and its `<script>` tags to drop them |
 | `transition.js` | page-wipe transitions between pages |
 | `images/`, `smishing/` | photos, renders and paper figures (WebP) |
